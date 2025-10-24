@@ -1,14 +1,9 @@
 import 'package:flag_app/home.dart';
-import 'package:flag_app/provider/themeprovider.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp( 
-    ChangeNotifierProvider(
-      create:(_) => ThemeProvider(),
-      child:      MainApp()
-      )
+  runApp(ProviderScope(child: MainApp()) 
     );
 }
 

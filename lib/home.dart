@@ -1,25 +1,22 @@
-import 'package:provider/provider.dart';
-import 'provider/themeprovider.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends ConsumerWidget {
+  HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
 
-class _HomeScreenState extends State<HomeScreen> {
+  final themeProvider = StateProvider<bool>((ref)=> false);
 
   @override
-  Widget build(BuildContext context) {
-     final themeProvider = Provider.of<ThemeProvider>(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isDarkMode = ref.watch(themeProvider);
     return Scaffold(
-      backgroundColor: themeProvider.isDarkMode?  Colors.grey[900]: Colors.grey[200],
+      backgroundColor: isDarkMode?  Colors.grey[900]: Colors.grey[200],
       appBar: 
       AppBar(title: Text("FLAGGED", 
       style: TextStyle(color: const Color.fromARGB(255, 204, 102, 136)),),
-       backgroundColor: themeProvider.isDarkMode ? Colors.grey[900]: Colors.grey[200],
+       backgroundColor: isDarkMode ? Colors.grey[900]: Colors.grey[200],
        elevation: 10,
        ),
       body: Center(
@@ -41,8 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox( height: 40,),
 
         ElevatedButton(onPressed: (){
-         themeProvider.toggleTheme();
-        }, child: Text(themeProvider.isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode")
+           ref.read(themeProvider.notifier).state = !isDarkMode;
+        }, child: Text(isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode")
         ),
         ],
         )
